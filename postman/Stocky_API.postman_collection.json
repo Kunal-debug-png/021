@@ -1,0 +1,147 @@
+{
+	"info": {
+		"name": "Stocky Rewards API",
+		"description": "API collection for Stocky stock rewards system",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Health Check",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/health",
+					"host": ["{{base_url}}"],
+					"path": ["health"]
+				},
+				"description": "Check if the API is running"
+			}
+		},
+		{
+			"name": "Create Reward",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"user_id\": \"user123\",\n  \"stock_symbol\": \"RELIANCE\",\n  \"quantity\": 5.5,\n  \"reward_type\": \"ONBOARDING\",\n  \"idempotency_key\": \"{{$randomUUID}}\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/reward",
+					"host": ["{{base_url}}"],
+					"path": ["reward"]
+				},
+				"description": "Record a stock reward for a user"
+			}
+		},
+		{
+			"name": "Create Reward - TCS",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"user_id\": \"user123\",\n  \"stock_symbol\": \"TCS\",\n  \"quantity\": 3.0,\n  \"reward_type\": \"REFERRAL\",\n  \"idempotency_key\": \"{{$randomUUID}}\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/reward",
+					"host": ["{{base_url}}"],
+					"path": ["reward"]
+				},
+				"description": "Record a TCS stock reward"
+			}
+		},
+		{
+			"name": "Create Reward - Duplicate Test",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"user_id\": \"user123\",\n  \"stock_symbol\": \"INFY\",\n  \"quantity\": 10.0,\n  \"reward_type\": \"MILESTONE\",\n  \"idempotency_key\": \"duplicate-test-key-001\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/reward",
+					"host": ["{{base_url}}"],
+					"path": ["reward"]
+				},
+				"description": "Test idempotency - run this twice with same key"
+			}
+		},
+		{
+			"name": "Get Today's Stocks",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/today-stocks/user123",
+					"host": ["{{base_url}}"],
+					"path": ["today-stocks", "user123"]
+				},
+				"description": "Get all stock rewards for today for a specific user"
+			}
+		},
+		{
+			"name": "Get Historical INR",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/historical-inr/user123",
+					"host": ["{{base_url}}"],
+					"path": ["historical-inr", "user123"]
+				},
+				"description": "Get INR value of stock rewards for all past days"
+			}
+		},
+		{
+			"name": "Get User Stats",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/stats/user123",
+					"host": ["{{base_url}}"],
+					"path": ["stats", "user123"]
+				},
+				"description": "Get user statistics including today's rewards and portfolio value"
+			}
+		},
+		{
+			"name": "Get Portfolio",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/portfolio/user123",
+					"host": ["{{base_url}}"],
+					"path": ["portfolio", "user123"]
+				},
+				"description": "Get detailed portfolio holdings with current INR values"
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8080",
+			"type": "string"
+		}
+	]
+}
